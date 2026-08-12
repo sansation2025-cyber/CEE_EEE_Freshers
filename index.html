@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome, Freshers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #241B4E;
+    --bg-2: #33256B;
+    --yellow: #FFC839;
+    --coral: #FF6F4C;
+    --mint: #3EC9A7;
+    --cream: #FFF8ED;
+    --ink: #1F1730;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html,body{
+    min-height:100%;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,200,57,0.10), transparent 40%),
+      radial-gradient(circle at 88% 82%, rgba(62,201,167,0.14), transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba(255,111,76,0.12), transparent 40%),
+      linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+    font-family: 'Poppins', sans-serif;
+    color: var(--cream);
+    overflow-x:hidden;
+  }
+
+  .dot-field{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image: radial-gradient(rgba(255,248,237,0.10) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  header{
+    text-align:center;
+    margin-bottom: 56px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    font-weight:600;
+    background: rgba(255,200,57,0.12);
+    border: 1px solid rgba(255,200,57,0.35);
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+
+  h1{
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    line-height: 1.05;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+
+  h1 .pop{
+    color: var(--coral);
+    display:inline-block;
+    transform: rotate(-3deg);
+  }
+
+  .sub{
+    margin-top: 18px;
+    font-size: 1.05rem;
+    color: rgba(255,248,237,0.72);
+    max-width: 480px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.55;
+  }
+
+  .board{
+    display:flex;
+    flex-direction:column;
+    gap: 34px;
+  }
+
+  .card{
+    position:relative;
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 28px 26px 26px;
+    box-shadow: 0 18px 40px -14px rgba(0,0,0,0.55);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .card:nth-child(1){ transform: rotate(-1.6deg); }
+  .card:nth-child(2){ transform: rotate(1.4deg); }
+  .card:nth-child(3){ transform: rotate(-1.1deg); }
+
+  .card:hover{
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 0 24px 50px -14px rgba(0,0,0,0.6);
+  }
+
+  .tape{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 96px;
+    height: 28px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.6);
+    backdrop-filter: blur(1px);
+  }
+
+  .card-top{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  .avatar{
+    flex-shrink:0;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size: 1.3rem;
+    color: var(--cream);
+  }
+
+  .card:nth-child(1) .avatar{ background: linear-gradient(135deg, var(--coral), #FF9166); }
+  .card:nth-child(2) .avatar{ background: linear-gradient(135deg, var(--mint), #2FA88A); }
+  .card:nth-child(3) .avatar{ background: linear-gradient(135deg, var(--yellow), #FFA23C); }
+
+  .handle{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size: 1.18rem;
+  }
+
+  .role{
+    font-size: 0.85rem;
+    color: rgba(31,23,48,0.55);
+    margin-top: 2px;
+  }
+
+  .desc{
+    margin-top: 16px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: rgba(31,23,48,0.78);
+  }
+
+  .follow-btn{
+    margin-top: 20px;
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    text-decoration:none;
+    background: var(--ink);
+    color: var(--cream);
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    font-size: 0.9rem;
+    padding: 11px 20px;
+    border-radius: 12px;
+    transition: transform .15s ease, background .15s ease;
+  }
+
+  .follow-btn:hover{
+    background: #362962;
+    transform: translateX(2px);
+  }
+
+  .follow-btn svg{ width:16px; height:16px; }
+
+  footer{
+    text-align:center;
+    margin-top: 64px;
+  }
+
+  footer .line{
+    font-size: 0.85rem;
+    color: rgba(255,248,237,0.5);
+    line-height:1.7;
+  }
+
+  footer .brand{
+    margin-top: 6px;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    color: var(--yellow);
+    letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 720px){
+    .board{
+      flex-direction: row;
+      align-items: flex-start;
+    }
+    .card{ flex:1; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, .follow-btn{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="dot-field"></div>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">✦ CCE Freshers 2026</span>
+    <h1>Welcome to<br>the <span class="pop">Parivaar</span></h1>
+    <p class="sub">Three pages, one family. Tap a card, follow along, and get the real feed of what's happening on campus.</p>
+  </header>
+
+  <div class="board">
+
+    <div class="card">
+      <div class="tape"></div>
+      <div class="card-top">
+        <div class="avatar">P</div>
+        <div>
+          <div class="handle">@parivaaaar.cce</div>
+          <div class="role">The family page</div>
+        </div>
+      </div>
+      <p class="desc">Everything CCE — events, updates, and the everyday moments that make the campus feel like home.</p>
+      <a class="follow-btn" href="https://www.instagram.com/parivaaaar.cce" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Follow
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="tape"></div>
+      <div class="card-top">
+        <div class="avatar">S</div>
+        <div>
+          <div class="handle">@suundaramm</div>
+          <div class="role">Faces & moments</div>
+        </div>
+      </div>
+      <p class="desc">Personal stories and the people behind the parivaar — get to know the faces you'll see around campus.</p>
+      <a class="follow-btn" href="https://www.instagram.com/suundaramm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Follow
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="tape"></div>
+      <div class="card-top">
+        <div class="avatar">D</div>
+        <div>
+          <div class="handle">@dehradoom</div>
+          <div class="role">Behind the scenes</div>
+        </div>
+      </div>
+      <p class="desc">The unfiltered side — candid clips, in-between moments, and the stuff that doesn't make the official post.</p>
+      <a class="follow-btn" href="https://www.instagram.com/dehradoom" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Follow
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p class="line">Scanned this from a poster? You're in the right place —<br>tap any card above to head straight to Instagram.</p>
+    <div class="brand">CCE · Class of 2026</div>
+  </footer>
+</div>
+
+</body>
+</html>
